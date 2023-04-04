@@ -33,3 +33,19 @@ CITIES = [
     "semkir", "sirvan", "terter", "tovuz", "ucar", "yardimli",
     "yevlax", "zaqatala", "zerdab",
 ]
+
+REQUEST_TIMEOUT = 30
+REQUEST_HEADERS = {
+    "authority": "bina.az",
+    "accept": "text/html, */*; q=0.01",
+    "accept-language": "en-US,en;q=0.9",
+    "referer": "https://bina.az/",
+    "user-agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    ),
+}
+
+OUTPUT_DIR = "data"
+OUTPUT_FILENAME = "properties"
