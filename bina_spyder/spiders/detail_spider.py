@@ -76,3 +76,35 @@ def _extract_features(soup):
     except Exception:
         logger.debug("Could not extract features")
     return features
+
+
+def _extract_views(soup):
+    """Extract the view count from the listing."""
+    try:
+        info_div = soup.find("div", class_="item_info")
+        if info_div:
+            paragraphs = info_div.find_all("p")
+            if len(paragraphs) > 1:
+                parts = paragraphs[1].text.split(":")
+                if len(parts) == 2:
+                    return parts[1].strip()
+    except Exception:
+        logger.debug("Could not extract views")
+    return ""
+
+
+def _extract_coordinates(soup):
+    """Extract latitude and longitude from the map element.
+
+    Returns:
+        Tuple of (latitude, longitude) strings, or ("", "") if not found.
+    """
+    lat, lng = "", ""
+    try:
+        map_divs = soup.select("div#item_map")
+        if map_divs:
+            lat = map_divs[0].get("data-lat", "")
+            lng = map_divs[0].get("data-lng", "")
+    except Exception:
+        logger.debug("Could not extract coordinates")
+    return lat, lng
