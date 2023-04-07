@@ -35,3 +35,44 @@ def scrape_property(url):
     data["longitude"] = lng
 
     return data
+
+
+def _extract_price(soup):
+    """Extract the property price in AZN."""
+    try:
+        price_tag = soup.find("p", class_="azn")
+        if price_tag:
+            return " ".join(span.text for span in price_tag.find_all("span"))
+    except Exception:
+        logger.debug("Could not extract price")
+    return ""
+
+
+def _extract_unit_price(soup):
+    """Extract the per-unit price."""
+    try:
+        tag = soup.find("div", class_="unit_price")
+        if tag:
+            return tag.text.strip()
+    except Exception:
+        logger.debug("Could not extract unit price")
+    return ""
+
+
+def _extract_features(soup):
+    """Extract property features from the parameters table.
+
+    Returns:
+        Dict of feature name-value pairs (e.g. area, rooms, floor).
+    """
+    features = {}
+    try:
+        table = soup.find("table", class_="parameters")
+        if not table:
+            return features
+        cells = [td.text.strip() for td in table.find_all("td")]
+        for i in range(0, len(cells) - 1, 2):
+            features[cells[i]] = cells[i + 1]
+    except Exception:
+        logger.debug("Could not extract features")
+    return features
