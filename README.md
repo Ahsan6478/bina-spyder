@@ -33,3 +33,20 @@ from bina_spyder.runner import run
 
 records = run()
 ```
+
+## Project Structure
+
+```
+bina_spyder/
+├── __init__.py          # Package version
+├── __main__.py          # CLI entry point
+├── config.py            # URLs, cities, property types, headers
+├── runner.py            # Main pipeline orchestrator
+├── utils.py             # HTTP helpers and URL builder
+├── spiders/
+│   ├── listing_spider.py    # Collects listing URLs from search pages
+│   └── detail_spider.py     # Scrapes individual property pages
+└── exporters/
+    ├── json_exporter.py     # JSON export with progress save/load
+    └── csv_exporter.py      # CSV export with feature flattening
+```
