@@ -50,3 +50,38 @@ bina_spyder/
     ├── json_exporter.py     # JSON export with progress save/load
     └── csv_exporter.py      # CSV export with feature flattening
 ```
+
+## Data Collected
+
+For each property listing, the crawler extracts:
+
+- **Price** in AZN currency
+- **Unit price** (per square meter)
+- **Features** -- area, number of rooms, floor, repair status, etc.
+- **View count** on the listing
+- **Coordinates** -- latitude and longitude from the map
+
+## Coverage
+
+The crawler iterates across:
+
+- **59 cities** across Azerbaijan (including Baku, Ganja, Sumqayit, etc.)
+- **2 transaction types** -- sale (alqi-satqi) and rent (kiraye)
+- **9 property categories** -- apartments, houses, offices, garages, land, etc.
+
+## Configuration
+
+Edit `bina_spyder/config.py` to customize:
+
+- `CITIES` -- list of city slugs to crawl
+- `PROPERTY_TYPES` -- transaction types
+- `PROPERTY_CATEGORIES` -- property categories
+- `REQUEST_HEADERS` -- HTTP headers
+- `OUTPUT_DIR` / `OUTPUT_FILENAME` -- output location
+
+## Running Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
