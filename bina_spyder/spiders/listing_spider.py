@@ -1,4 +1,8 @@
-"""Spider to collect property listing URLs from bina.az search pages."""
+"""Spider to collect property listing URLs from bina.az search pages.
+
+Parses search result pages using lxml XPath to extract
+links to individual property listings.
+"""
 
 import logging
 
