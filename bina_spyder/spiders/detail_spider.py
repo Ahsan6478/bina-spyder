@@ -1,4 +1,8 @@
-"""Spider to scrape detailed property information from bina.az listings."""
+"""Spider to scrape detailed property information from bina.az listings.
+
+Extracts price, features, view count, and geolocation
+from individual property detail pages.
+"""
 
 import logging
 
