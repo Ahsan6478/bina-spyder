@@ -1,4 +1,8 @@
-"""Export property data to JSON files."""
+"""Export property data to JSON files.
+
+Handles JSON serialization with proper Unicode support
+and provides progress save/load for crash recovery.
+"""
 
 import json
 import os
