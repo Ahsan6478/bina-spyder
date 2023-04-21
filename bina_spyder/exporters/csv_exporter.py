@@ -1,4 +1,8 @@
-"""Export property data to CSV files."""
+"""Export property data to CSV files.
+
+Flattens nested feature dictionaries into individual
+columns for tabular CSV output.
+"""
 
 import os
 import logging
