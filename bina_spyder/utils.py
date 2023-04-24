@@ -1,4 +1,8 @@
-"""Utility functions for the bina.az crawler."""
+"""Utility functions for the bina.az crawler.
+
+Provides HTTP request helpers and URL construction
+for the property listing spider.
+"""
 
 import logging
 
