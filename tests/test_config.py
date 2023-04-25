@@ -1,4 +1,8 @@
-"""Tests for configuration values."""
+"""Tests for configuration values.
+
+Validates that config constants are correctly defined
+and catches common issues like missing commas in lists.
+"""
 
 from bina_spyder.config import CITIES, PROPERTY_TYPES, PROPERTY_CATEGORIES, BASE_URL
 
